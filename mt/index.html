@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MiniTrain</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Partie acceuil -->
+  <div id="ecran-accueil">
+    <h1>MiniTrain</h1>
+    <p class="sous-titre">Acheminez les trains vers la bonne gare !</p>
+    <div class="choix">
+      <h2>Choisissez un niveau</h2>
+      <button class="btn-diff" data-niveau="facile">
+        <strong>Facile</strong>
+        <span>5 gares &bull; 4 aiguillages &bull; lent</span>
+      </button>
+      <button class="btn-diff" data-niveau="moyen">
+        <strong>Moyen</strong>
+        <span>6 gares &bull; 5 aiguillages &bull; rapide</span>
+      </button>
+      <button class="btn-diff" data-niveau="difficile">
+        <strong>Difficile</strong>
+        <span>7 gares &bull; 6 aiguillages &bull; tres rapide</span>
+      </button>
+      <button class="btn-diff btn-custom" data-niveau="custom">
+        <strong>Personnalise</strong>
+        <span>Map, gares et vitesse au choix</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Partie personnalisé -->
+  <div id="ecran-custom" class="cache">
+    <div class="custom-boite">
+      <h2>Mode Personnalise</h2>
+
+      <div class="custom-ligne">
+        <label>Nombre de gares</label>
+        <div class="compteur">
+          <button id="btn-gares-moins">-</button>
+          <span id="custom-nb-gares">5</span>
+          <button id="btn-gares-plus">+</button>
+        </div>
+        <small>min 3, max 7</small>
+      </div>
+
+      <div class="custom-ligne">
+        <label>Nombre de trains</label>
+        <div class="compteur">
+          <button id="btn-trains-moins">-</button>
+          <span id="custom-nb-trains">10</span>
+          <button id="btn-trains-plus">+</button>
+        </div>
+        <small>min 5, max 30</small>
+      </div>
+
+      <div class="custom-ligne">
+        <label>Vitesse de depart</label>
+        <input type="range" id="custom-vitesse-init" min="0.5" max="6" step="0.1" value="2"/>
+        <span id="custom-vitesse-val">2.0</span>
+      </div>
+
+      <div class="custom-btns">
+        <button id="btn-custom-lancer">Lancer</button>
+        <button id="btn-custom-retour">Retour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partie jeu -->
+  <div id="ecran-jeu" class="cache">
+    <div id="hud">
+      <span>Trains restants : <strong id="trains-restants">0</strong></span>
+      <span>Score : <strong id="score">0</strong></span>
+      <span id="hud-niveau"></span>
+      <button id="btn-retour">Menu</button>
+    </div>
+
+    <div id="jauge-container" class="cache">
+      <label for="jauge-vitesse">Vitesse :</label>
+      <input type="range" id="jauge-vitesse" min="0.5" max="6" step="0.1" value="2"/>
+      <span id="jauge-valeur">2.0</span>
+      <button id="btn-changer-map">Changer de map</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+    <div id="legende">Cliquez sur un aiguillage pour changer la direction</div>
+  </div>
+
+  <!-- Partie fin de jeu -->
+  <div id="ecran-fin" class="cache">
+    <div class="fin-boite">
+      <h2 id="fin-titre"></h2>
+      <p id="fin-score"></p>
+      <p id="fin-message"></p>
+      <button id="btn-rejouer">Rejouer</button>
+      <button id="btn-menu">Menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="classes/main.js"></script>
+</body>
+</html>

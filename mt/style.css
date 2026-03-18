@@ -1,0 +1,140 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #d0d0d0;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+
+.cache { display: none !important; }
+
+/* Acceuil */
+#ecran-accueil { text-align: center; padding: 40px 20px; }
+h1 { font-size: 48px; font-weight: 900; color: #251c1c; margin-bottom: 6px; }
+.sous-titre { color: #666; font-size: 15px; margin-bottom: 36px; }
+.choix h2 { font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+
+.btn-diff {
+  display: flex; flex-direction: column; align-items: center;
+  width: 280px; margin: 8px auto; padding: 14px 20px;
+  border: 2px solid #bbb; border-radius: 8px;
+  background: #fff; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s; gap: 3px;
+}
+.btn-diff:hover { border-color: #333; background: #f5f5f5; }
+.btn-diff strong { font-size: 17px; color: #111; }
+.btn-diff span   { font-size: 12px; color: #888; }
+.btn-custom { border-color: #e07000; }
+.btn-custom:hover { border-color: #b05000; background: #fff8f0; }
+.btn-custom strong { color: #e07000; }
+
+/* Mode personnalisé */
+#ecran-custom {
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.custom-boite {
+  background: #fff; border: 1px solid #ccc; border-radius: 10px;
+  padding: 36px 44px; width: 360px;
+}
+.custom-boite h2 {
+  font-size: 22px; color: #e07000; margin-bottom: 28px; text-align: center;
+}
+.custom-ligne {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.custom-ligne label {
+  font-size: 14px; font-weight: bold; min-width: 130px; color: #333;
+}
+.custom-ligne small { font-size: 11px; color: #aaa; }
+.custom-ligne input[type="range"] { flex: 1; accent-color: #e07000; cursor: pointer; }
+.custom-ligne span { min-width: 28px; font-weight: bold; color: #e07000; font-size: 14px; }
+
+.compteur {
+  display: flex; align-items: center; gap: 8px;
+}
+.compteur button {
+  width: 28px; height: 28px; border: 1px solid #bbb; border-radius: 5px;
+  background: #eee; font-size: 16px; cursor: pointer; font-weight: bold;
+  line-height: 1;
+}
+.compteur button:hover { background: #ddd; }
+.compteur span {
+  min-width: 28px; text-align: center; font-size: 16px;
+  font-weight: bold; color: #111;
+}
+
+.custom-btns { display: flex; gap: 10px; margin-top: 10px; }
+.custom-btns button {
+  flex: 1; padding: 11px; border-radius: 7px; border: none;
+  font-size: 15px; cursor: pointer; font-weight: bold;
+}
+#btn-custom-lancer { background: #e07000; color: #fff; }
+#btn-custom-lancer:hover { background: #b05000; }
+#btn-custom-retour { background: #eee; color: #333; border: 1px solid #bbb; }
+#btn-custom-retour:hover { background: #ddd; }
+
+/* jeu */
+#ecran-jeu {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px; width: 100vw; min-height: 100vh;
+}
+#hud {
+  display: flex; align-items: center; gap: 20px;
+  background: #fff; border: 1px solid #ccc; border-radius: 6px;
+  padding: 8px 16px; margin-bottom: 8px;
+  font-size: 14px; width: 100%; max-width: 760px;
+}
+#hud strong { color: #111; }
+#hud-niveau { color: #666; font-size: 13px; }
+#btn-retour {
+  margin-left: auto; background: #eee; border: 1px solid #bbb;
+  border-radius: 5px; padding: 5px 12px; cursor: pointer; font-size: 13px;
+}
+#btn-retour:hover { background: #ddd; }
+
+/* jauge mode personnalisé */
+#jauge-container {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid #e07000; border-radius: 6px;
+  padding: 7px 16px; margin-bottom: 8px;
+  font-size: 14px; width: 100%; max-width: 760px;
+}
+#jauge-container label { color: #e07000; font-weight: bold; white-space: nowrap; }
+#jauge-vitesse { flex: 1; accent-color: #e07000; cursor: pointer; }
+#jauge-valeur  { min-width: 30px; font-weight: bold; color: #e07000; }
+#btn-changer-map {
+  background: #e07000; color: #fff; border: none; border-radius: 5px;
+  padding: 5px 14px; cursor: pointer; font-size: 13px; font-weight: bold;
+  white-space: nowrap;
+}
+#btn-changer-map:hover { background: #b05000; }
+
+#canvas {
+  border: 1px solid #bbb; border-radius: 4px;
+  background: #fff; cursor: pointer; display: block;
+}
+#legende { margin-top: 6px; font-size: 11px; color: #999; }
+
+/* fin */
+#ecran-fin { text-align: center; padding: 40px 20px; }
+.fin-boite {
+  background: #fff; border: 1px solid #ccc; border-radius: 10px;
+  padding: 40px 50px; max-width: 380px;
+}
+#fin-titre   { font-size: 26px; margin-bottom: 12px; }
+#fin-score   { font-size: 18px; margin-bottom: 6px; }
+#fin-message { font-size: 13px; color: #888; margin-bottom: 24px; }
+#btn-rejouer, #btn-menu {
+  display: block; width: 100%; margin: 7px 0; padding: 11px;
+  border-radius: 7px; border: none; font-size: 15px; cursor: pointer; font-weight: bold;
+}
+#btn-rejouer { background: #222; color: #fff; }
+#btn-menu    { background: #eee; color: #333; border: 1px solid #bbb; }
+#btn-rejouer:hover { background: #444; }
+#btn-menu:hover    { background: #ddd; }
